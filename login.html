@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Login • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<main class="auth-wrap">
+  <div class="logo">
+    <img src="icons/icon-192.png" alt="FXJuna" />
+    <h1>Welcome back</h1>
+    <p>Sign in to continue your journal</p>
+  </div>
+  <form id="loginForm" autocomplete="on">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input" type="email" required autocomplete="email" />
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input id="password" class="input" type="password" required autocomplete="current-password" minlength="6" />
+        <button type="button" id="togglePw" class="toggle" aria-label="Toggle password">👁</button>
+      </div>
+    </div>
+    <button class="btn" type="submit">Login</button>
+    <div class="links"><a href="forgot.html">Forgot password?</a></div>
+    <div class="links">No account? <a href="signup.html">Sign up</a></div>
+  </form>
+</main>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Dashboard • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="spacer"></div>
+  <h1>Dashboard</h1>
+  <a class="back" href="profile.html" aria-label="Profile">👤</a>
+</header>
+<main class="app">
+  <p id="greet" class="muted" style="margin-bottom:12px;"></p>
+
+  <div class="card" id="activeSession"></div>
+
+  <div class="grid-2">
+    <div class="card"><h3>Starting Balance</h3><div class="value" id="startBal">$0.00</div></div>
+    <div class="card"><h3>Current Balance</h3><div class="value" id="curBal">$0.00</div></div>
+    <div class="card"><h3>Profit / Loss</h3><div class="value" id="pnl">$0.00</div></div>
+    <div class="card"><h3>Win Rate</h3><div class="value" id="winRate">0%</div></div>
+  </div>
+  <div class="card"><h3>Total Sessions</h3><div class="value" id="totalSessions">0</div></div>
+
+  <div class="card" id="chartCard">
+    <h3>Performance</h3>
+    <div class="chart-wrap"><canvas id="perfChart"></canvas></div>
+  </div>
+
+  <div class="btn-row" style="margin: 12px 0;">
+    <a class="btn" href="session-setup.html">Create Session</a>
+    <a class="btn secondary" href="analytics.html">View Analytics</a>
+  </div>
+
+  <h2 class="section-title">Recent Sessions</h2>
+  <div id="recentSessions"></div>
+</main>
+<script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

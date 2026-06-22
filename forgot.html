@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Reset Password • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<main class="auth-wrap">
+  <div class="logo">
+    <img src="icons/icon-192.png" alt="FXJuna" />
+    <h1>Forgot Password</h1>
+    <p>We'll email you a reset link</p>
+  </div>
+  <form id="forgotForm">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" class="input" type="email" required />
+    </div>
+    <button class="btn" type="submit">Reset Password</button>
+    <div class="links"><a href="login.html">Back to login</a></div>
+  </form>
+</main>
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

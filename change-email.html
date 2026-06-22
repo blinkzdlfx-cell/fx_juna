@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Change Email • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="profile.html" aria-label="Back">←</a>
+  <h1>Change Email</h1>
+  <div class="spacer"></div>
+</header>
+<main class="app">
+  <div class="card">
+    <p class="muted" style="margin-bottom:14px;">A verification link will be sent to your new email address. Your email won't be changed until you verify the new address.</p>
+
+    <form id="changeEmailForm">
+      <div class="field">
+        <label for="newEmail">New Email Address</label>
+        <input id="newEmail" class="input" type="email" required autocomplete="email" placeholder="your@email.com" />
+      </div>
+      <button class="btn" type="submit">Send Verification Link</button>
+    </form>
+
+    <div id="successMsg" style="display:none; margin-top:14px;">
+      <p class="muted">Verification link sent! Please check your new email inbox and click the link to confirm the change. Your email will be updated once verified.</p>
+    </div>
+
+    <div id="errorMsg" style="display:none; margin-top:14px; border-left: 4px solid #ef4444;">
+      <p class="muted" id="errorText"></p>
+      <button class="btn secondary" onclick="location.reload()" style="margin-top:10px;">Try Again</button>
+    </div>
+  </div>
+</main>
+
+<script type="module">
+  import { auth } from "./js/firebase.js";
+
+  const form = document.getElementById("changeEmailForm");
+  const successMsg = document.getElementById("successMsg");
+  const errorMsg = document.getElementById("errorMsg");
+  const errorText = document.getElementById("errorText");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const newEmail = document.getElementById("newEmail").value.trim();
+    const btn = form.querySelector("button[type=submit]");
+    
+    if (!newEmail) {
+      errorText.textContent = "Please enter a new email address.";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+      await auth.currentUser.updateEmail(newEmail);
+      // Send verification email to new address
+      await auth.currentUser.sendEmailVerification();
+      form.style.display = "none";
+      successMsg.style.display = "block";
+    } catch (err) {
+      let errorMsgText = "Unable to update email. Please try again later.";
+      
+      if (err.code === "auth/requires-recent-login") {
+        errorMsgText = "For security reasons, please log out and log in again before changing your email address.";
+      } else if (err.code === "auth/invalid-email") {
+        errorMsgText = "Please enter a valid email address.";
+      } else if (err.code === "auth/email-already-in-use") {
+        errorMsgText = "This email address is already in use by another account.";
+      } else if (err.code === "auth/too-many-requests") {
+        errorMsgText = "Too many requests. Please wait a few minutes before trying again.";
+      } else if (err.code === "auth/network-request-failed") {
+        errorMsgText = "Network error. Please check your internet connection and try again.";
+      }
+      
+      errorText.textContent = errorMsgText;
+      errorMsg.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Send Verification Link";
+    }
+  });
+</script>
+</body>
+</html>

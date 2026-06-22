@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>New Session • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="dashboard.html" aria-label="Back">←</a>
+  <h1>New Session</h1>
+  <div class="spacer"></div>
+</header>
+<main class="app">
+  <div id="warn" class="locked-banner" style="display:none;"></div>
+  <form id="sessionForm" class="card">
+    <div class="field">
+      <label for="name">Session Name</label>
+      <input id="name" class="input" required placeholder="e.g. Monday morning" />
+    </div>
+    <div class="field">
+      <label for="startBal">Starting Balance ($)</label>
+      <input id="startBal" class="input" type="number" step="0.01" min="0" required placeholder="100" />
+    </div>
+    <div class="field">
+      <label for="profitTarget">Profit Target ($)</label>
+      <input id="profitTarget" class="input" type="number" step="0.01" min="0" required placeholder="120" />
+    </div>
+    <div class="field">
+      <label for="lossThreshold">Loss Threshold ($)</label>
+      <input id="lossThreshold" class="input" type="number" step="0.01" min="0" required placeholder="90" />
+    </div>
+    <p class="muted" style="margin-bottom:14px;">Session auto-locks when balance ≥ target or ≤ threshold.</p>
+    <button class="btn" type="submit">Create Session</button>
+  </form>
+</main>
+<script type="module" src="js/session.js"></script>
+</body>
+</html>

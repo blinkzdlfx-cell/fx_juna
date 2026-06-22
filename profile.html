@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Profile & Settings • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="dashboard.html" aria-label="Back">←</a>
+  <h1>Profile & Settings</h1>
+  <div class="spacer"></div>
+</header>
+<main class="app">
+  <h2 class="section-title">Profile</h2>
+  <div class="card">
+    <div class="field"><label>Full Name</label><div id="fullName" style="font-weight:600;"></div></div>
+    <div class="field" style="margin-bottom:0;"><label>Email</label><div id="email" style="font-weight:600;"></div></div>
+  </div>
+
+  <h2 class="section-title">Account</h2>
+  <div class="card">
+    <div class="btn-row" style="margin-bottom:10px;">
+      <a class="btn secondary" href="verify-email.html">Verify Email</a>
+      <a class="btn secondary" href="change-email.html">Change Email</a>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <a class="btn secondary" href="forgot-password.html">Reset Password</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">Trading Notes</h2>
+  <div class="card">
+    <div class="field">
+      <textarea id="noteInput" class="input" rows="3" placeholder="e.g. Stop trading after reaching target."></textarea>
+    </div>
+    <button id="addNoteBtn" class="btn">Add Note</button>
+  </div>
+  <div id="notesList"></div>
+
+  <h2 class="section-title">Settings</h2>
+  <div class="card">
+    <div class="row-between" style="margin-bottom:14px;">
+      <span class="muted">App Version</span>
+      <strong>1.0.0</strong>
+    </div>
+    <div class="btn-row" style="margin-bottom:10px;">
+      <button id="backupBtn" class="btn secondary">Backup Data</button>
+      <label class="btn secondary" style="cursor:pointer;">
+        Restore Data
+        <input id="restoreInput" type="file" accept="application/json" hidden />
+      </label>
+    </div>
+    <button id="logoutBtn" class="btn danger">Logout</button>
+  </div>
+</main>
+<script type="module" src="js/profile.js"></script>
+</body>
+</html>

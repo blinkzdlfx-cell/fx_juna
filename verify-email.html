@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Verify Email • FXJuna</title>
+<meta name="theme-color" content="#22c55e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<main class="auth-wrap">
+  <div class="logo">
+    <img src="icons/icon-192.png" alt="FXJuna" />
+    <h1>Verify your email</h1>
+    <p>We've sent a verification link to your email address.</p>
+  </div>
+
+  <div class="card" id="statusCard">
+    <p class="muted" id="statusText">Check your inbox and click the verification link to activate your account.</p>
+    <button class="btn" id="resendBtn" style="margin-top:14px;">Resend verification email</button>
+    <a class="btn secondary" href="login.html" style="margin-top:10px;">Back to login</a>
+  </div>
+</main>
+
+<script type="module">
+  import { auth } from "./js/firebase.js";
+
+  const user = auth.currentUser;
+  const statusText = document.getElementById("statusText");
+  const resendBtn = document.getElementById("resendBtn");
+
+  if (user && user.emailVerified) {
+    statusText.textContent = "Your email is already verified!";
+    resendBtn.style.display = "none";
+  } else if (user) {
+    statusText.textContent = `We've sent a verification email to ${user.email}. Please check your inbox and click the link to verify your account.`;
+  } else {
+    statusText.textContent = "Please sign up or log in first.";
+    resendBtn.style.display = "none";
+  }
+
+  resendBtn.addEventListener("click", async () => {
+    if (!user) return;
+    resendBtn.disabled = true;
+    resendBtn.textContent = "Sending...";
+    try {
+      await user.sendEmailVerification();
+      statusText.textContent = "Verification email sent successfully! Please check your inbox.";
+    } catch (err) {
+      let errorMsg = "Failed to send verification email. Please try again.";
+      if (err.code === "auth/too-many-requests") {
+        errorMsg = "Too many requests. Please wait a few minutes before trying again.";
+      } else if (err.code === "auth/user-not-found") {
+        errorMsg = "User not found. Please log in again.";
+      }
+      statusText.textContent = errorMsg;
+    }
+    resendBtn.disabled = false;
+    resendBtn.textContent = "Resend verification email";
+  });
+</script>
+</body>
+</html>
